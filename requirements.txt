@@ -1,0 +1,4 @@
+torch
+transformers
+emoji
+huggingface_hub

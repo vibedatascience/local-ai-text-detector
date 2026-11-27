@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<style>
+:root{--ai:#E60023;--mid:#64748b;--hu:#0d9488;--ink:#0f172a;--rule:#e2e8f0}
+*{box-sizing:border-box;font-style:normal}
+body{margin:0;width:360px;overflow-x:hidden;padding:8px 10px 10px;font:12px/1.4 "IBM Plex Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:#fff}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+.top{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.logo{width:18px;height:18px}
+h1{font:600 13px "IBM Plex Mono",ui-monospace,Menlo,monospace;margin:0;flex:1}
+.lbl{font:10px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--mid);text-transform:uppercase;letter-spacing:.04em}
+.sw{position:relative;width:30px;height:16px;flex:none}
+.sw input{opacity:0;width:0;height:0}
+.sw span{position:absolute;inset:0;background:#cbd5e1;border-radius:8px;cursor:pointer;transition:.15s}
+.sw span:before{content:"";position:absolute;width:12px;height:12px;left:2px;top:2px;background:#fff;border-radius:50%;transition:.15s}
+.sw input:checked+span{background:var(--ink)}.sw input:checked+span:before{transform:translateX(14px)}
+.big{display:flex;align-items:baseline;gap:8px;margin:8px 0 4px}
+.big b{font:600 28px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace}
+.stack{display:flex;height:14px;border-radius:2px;overflow:hidden;background:#f1f5f9;margin:2px 0 3px}
+.stack div{height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:4px}
+.sq{width:8px;height:8px;border-radius:2px;display:inline-block}
+.list{margin-top:8px;border-top:1px solid var(--rule)}
+.row{display:grid;grid-template-columns:38px 1fr;gap:6px;padding:4px 0;border-bottom:1px solid #f1f5f9;cursor:pointer}
+.row:hover{background:#f8fafc}
+.row>div{min-width:0}
+.row .sc{font:600 12px "IBM Plex Mono",ui-monospace,Menlo,monospace;text-align:right}
+.row .au{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .sn{color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar{height:3px;background:#f1f5f9;margin-top:2px}.bar i{display:block;height:100%}
+details{margin-top:8px;border-top:1px solid var(--rule);padding-top:6px}
+summary{cursor:pointer;font:10px "IBM Plex Mono",ui-monospace,Menlo,monospace;color:var(--mid);text-transform:uppercase;letter-spacing:.04em}
+input[type=text],input[type=password]{width:100%;border:1px solid var(--rule);padding:4px 6px;font:12px "IBM Plex Mono",ui-monospace,Menlo,monospace;margin:2px 0 6px}
+.btns{display:flex;gap:6px;align-items:center}
+button{font:600 11px "IBM Plex Mono",ui-monospace,Menlo,monospace;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:3px 9px;cursor:pointer}
+button.ghost{background:#fff;color:var(--ink)}
+.chk{display:flex;align-items:center;gap:6px;margin:2px 0 6px}
+#msg{font:11px "IBM Plex Mono",ui-monospace,Menlo,monospace}
+.empty{color:var(--mid);padding:10px 0}
+.blur{filter:blur(4px)}
+</style></head>
+<body>
+<div class="top">
+  <svg class="logo" viewBox="0 0 18 18"><rect width="18" height="18" rx="4" fill="#0f172a"/><rect x="3" y="8" width="4" height="2" fill="#0d9488"/><rect x="7" y="8" width="4" height="2" fill="#94a3b8"/><rect x="11" y="8" width="4" height="2" fill="#E60023"/><rect x="12" y="5" width="1.6" height="8" fill="#fff"/></svg>
+  <h1>aicheck</h1>
+  <span class="lbl" id="found"></span>
+  <label class="sw" title="On / off"><input type="checkbox" id="enabled"><span></span></label>
+</div>
+<div id="stats"></div>
+<div class="list" id="list"></div>
+<label class="chk" style="margin-top:8px"><input type="checkbox" id="dimAI"> Dim posts that read as likely AI</label>
+<label class="chk"><input type="checkbox" id="demo"> Demo mode: blur names, photos and headlines</label>
+<label class="chk" style="margin-left:18px"><input type="checkbox" id="demoMedia"> also blur post images and videos</label>
+<details id="set">
+  <summary>Settings</summary>
+  <div style="margin-top:6px">
+    <div class="lbl">Server</div><input type="text" id="server">
+    <div class="lbl">Password</div><input type="password" id="password" placeholder="only if your server has one">
+    <label class="chk"><input type="checkbox" id="showShort"> Show "too short" on posts under 40 words</label>
+    <div class="btns"><button id="save">Save</button><button class="ghost" id="test">Test</button><button class="ghost" id="clear">Clear cache</button><span id="msg"></span></div>
+  </div>
+</details>
+<script src="popup.js"></script>
+</body></html>
