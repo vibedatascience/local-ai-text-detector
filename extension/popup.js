@@ -25,8 +25,8 @@ async function stats() {
   let r = null;
   try { if (t) r = await chrome.tabs.sendMessage(t.id, { type: "stats" }); } catch (e) { r = null; }
   if (!r) {
-    const onLi = t && /linkedin\.com/.test(t.url || "");
-    $("#stats").innerHTML = `<div class="empty">${onLi ? "Reload the LinkedIn tab once after installing." : "Open your LinkedIn feed to see scores."}</div>`;
+    const onLi = t && /linkedin\.com|(^|\/\/|\.)x\.com|twitter\.com/.test(t.url || "");
+    $("#stats").innerHTML = `<div class="empty">${onLi ? "Reload the tab once after installing." : "Open your LinkedIn or X feed to see scores."}</div>`;
     $("#list").innerHTML = ""; $("#found").textContent = "";
     return;
   }
@@ -42,7 +42,7 @@ async function stats() {
     <div class="stack">${ORDER.concat(["error"]).filter(k => cnt[k]).map(k => `<div title="${k}: ${cnt[k]}" style="width:${100 * cnt[k] / tot}%;background:${COL[k]}"></div>`).join("")}</div>
     <div class="legend lbl">${ORDER.concat(["error"]).filter(k => cnt[k]).map(k => `<span><i class="sq" style="background:${COL[k]}"></i>${k} ${cnt[k]}</span>`).join("")}</div>`
     : r.found ? '<div class="empty">Scroll the feed to start scoring.</div>'
-    : '<div class="empty">No posts found. LinkedIn may have changed its layout.</div>';
+    : '<div class="empty">No posts found. The site may have changed its layout.</div>';
   const top = rows.filter(x => x.status === "done" && x.score != null).sort((a, b) => b.score - a.score).slice(0, 5);
   $("#list").innerHTML = top.length ? '<div class="lbl" style="margin:6px 0 2px">Most AI-sounding on this page</div>' + top.map(x => `
     <div class="row" data-id="${x.id}">
