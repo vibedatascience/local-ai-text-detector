@@ -1,11 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "aicheck for LinkedIn and X",
-  "version": "0.6.0",
-  "description": "Flags how AI-sounding each LinkedIn or X post is, using an AI-text detector (Open Pangram) running on your own computer.",
+  "name": "aicheck: AI-text detector for LinkedIn and X",
+  "version": "1.0.0",
+  "description": "Flags how AI-sounding each LinkedIn or X post is. The AI-text model (Open Pangram, EditLens RoBERTa-large) runs inside Chrome; nothing leaves your computer.",
   "permissions": [
-    "storage",
-    "activeTab"
+    "activeTab",
+    "offscreen",
+    "storage"
   ],
   "host_permissions": [
     "http://127.0.0.1:7860/*",
@@ -44,5 +45,14 @@
     "32": "icons/32.png",
     "48": "icons/48.png",
     "128": "icons/128.png"
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
   }
 }

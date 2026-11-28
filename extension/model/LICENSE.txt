@@ -1,0 +1,10 @@
+model_int8.onnx is an int8 (dynamically quantized) ONNX export of pangram/editlens_roberta-large
+(https://huggingface.co/pangram/editlens_roberta-large), by Pangram Labs.
+
+License: CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Non-commercial use only. This file is a modified version (ONNX export + int8 quantization)
+and is shared under the same license. Pangram asks that the model not be used to enforce
+AI policies at school or work.
+
+Paper: Thai et al., "EditLens: Quantifying the Extent of AI Editing in Text" (2025).
+bpe.json is the FacebookAI/roberta-large tokenizer (MIT).

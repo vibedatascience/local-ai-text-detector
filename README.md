@@ -1,24 +1,16 @@
 # local-ai-text-detector
 
-An AI-text detector that runs on your own computer, plus a Chrome extension that puts a badge on every LinkedIn and X (Twitter) post. It uses Open Pangram (`pangram/editlens_roberta-large`, RoBERTa-large). Post text never leaves your machine.
+A Chrome extension that puts an AI-text badge on every LinkedIn and X (Twitter) post. The model (Open Pangram, `pangram/editlens_roberta-large`, RoBERTa-large, int8) runs inside Chrome. No server, no Python, no account. Post text never leaves your computer.
 
 Demo and benchmarks: https://rahulch.site/aicheck/
 
-## Install (Mac, about 10 min once)
+## Install (2 min)
 
-1. Accept the model terms on https://huggingface.co/pangram/editlens_roberta-large (auto-approved), then make a read token at https://huggingface.co/settings/tokens.
-2. Run:
+1. Download `aicheck.zip` (254 MB, includes the model) from [Releases](https://github.com/vibedatascience/local-ai-text-detector/releases/latest) and unzip it.
+2. Chrome: `chrome://extensions` > turn on Developer mode > Load unpacked > pick the unzipped folder.
+3. Open LinkedIn or X. The first post takes a few seconds while the model loads; after that about 1 s per post.
 
-       git clone https://github.com/vibedatascience/local-ai-text-detector
-       cd local-ai-text-detector && bash install.sh
-
-   It asks for the token and downloads about 3 GB (PyTorch and the model weights).
-3. Double-click "AI Check" on your Desktop. It serves http://127.0.0.1:7860 (paste text there to check it). Keep the window open while you browse.
-4. Chrome: chrome://extensions > Developer mode > Load unpacked > pick the `extension` folder. Reload LinkedIn or X.
-
-Linux or Windows: `pip install -r requirements.txt`, `hf auth login`, then `python aicheck.py`.
-
-Terminal use: `~/.local/bin/aicheck draft.md` or `pbpaste | ~/.local/bin/aicheck -`.
+Chrome uses about 1 GB of memory while the model is loaded.
 
 ## What the extension does
 
@@ -40,8 +32,14 @@ Calibration: 200 human texts (60 Wikipedia from the 2022-03 dump, 60 Project Gut
 
 It measures how much a text sounds like AI, not who wrote it. Plain-style AI text often scores human.
 
+## Optional: run the model as a local server
+
+`aicheck.py` runs the same model with PyTorch (Apple GPU) and serves http://127.0.0.1:7860 with a paste-in checker page. Mac: `bash install.sh` (needs a Hugging Face token with access to the model), then double-click "AI Check" on the Desktop. To point the extension at it, set Server to `http://127.0.0.1:7860` in the popup Settings. Leave Server blank to use the built-in model.
+
+Building from this repo instead of the release: the model file is not in git (357 MB). Put `model_int8.onnx` in `extension/model/` (export it with ONNX dynamic int8 quantization from the Hugging Face checkpoint).
+
 ## License
 
-The model weights are CC BY-NC-SA 4.0: personal, non-commercial use only. Pangram asks that the model not be used to enforce AI policies at school or work.
+The model weights, and the int8 export in the release zip, are CC BY-NC-SA 4.0 (Pangram Labs): non-commercial use only. See `extension/model/LICENSE.txt`. Pangram asks that the model not be used to enforce AI policies at school or work.
 
 This was built with Opus 5.5 and is AI assisted.

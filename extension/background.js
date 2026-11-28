@@ -1,5 +1,5 @@
-// aicheck background: one request at a time to the server, cached by text hash.
-const DEFAULTS = { server: "http://127.0.0.1:7860", password: "", enabled: true, showShort: true, dimAI: false };
+// aicheck background: one request at a time to the built-in model (or a server, if set), cached by text hash.
+const DEFAULTS = { server: "", password: "", enabled: true, showShort: true, dimAI: false };
 const CACHE_MAX = 1500;
 let queue = [];
 let busy = false;
@@ -30,8 +30,26 @@ async function cachePut(key, val) {
   await chrome.storage.local.set({ cache: c });
 }
 
+let offscreenReady = null;
+async function ensureOffscreen() {
+  if (await chrome.offscreen.hasDocument()) return;
+  if (!offscreenReady) offscreenReady = chrome.offscreen.createDocument({
+    url: "offscreen.html", reasons: ["WORKERS"], justification: "Run the AI-text model inside the browser",
+  }).finally(() => { offscreenReady = null; });
+  await offscreenReady;
+}
+
+async function callBuiltin(text, path) {
+  await ensureOffscreen();
+  const r = await chrome.runtime.sendMessage({ target: "offscreen", op: path === "/sentences" ? "sentences" : "quick", text });
+  if (!r) throw new Error("model not loaded, try again");
+  if (!r.ok) throw new Error(r.error);
+  return r.res;
+}
+
 async function callServer(text, path = "/quick") {
   const s = await settings();
+  if (!s.server || s.server === "builtin") return callBuiltin(text, path);
 
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), 90000);
@@ -77,6 +95,7 @@ async function pump() {
 }
 
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg.target === "offscreen") return false;
   if (msg.type === "score") {
     (async () => {
       const cached = await cacheGet(hash(msg.text));

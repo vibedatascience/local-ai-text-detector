@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const DEF = { server: "http://127.0.0.1:7860", password: "", enabled: true, showShort: true, dimAI: false, demo: false, demoMedia: true };
+const DEF = { server: "", password: "", enabled: true, showShort: true, dimAI: false, demo: false, demoMedia: true };
 const COL = { "likely AI": "#E60023", "can't tell": "#64748b", "likely human": "#0d9488", short: "#cbd5e1", pending: "#e2e8f0", error: "#f59e0b" };
 const ORDER = ["likely AI", "can't tell", "likely human", "short", "pending"];
 const esc = s => String(s || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -61,11 +61,11 @@ $("#dimAI").onchange = e => chrome.storage.local.set({ dimAI: e.target.checked }
 $("#demo").onchange = e => chrome.storage.local.set({ demo: e.target.checked });
 $("#demoMedia").onchange = e => chrome.storage.local.set({ demoMedia: e.target.checked });
 $("#save").onclick = async () => {
-  await chrome.storage.local.set({ server: $("#server").value.trim() || DEF.server, password: $("#password").value });
+  await chrome.storage.local.set({ server: $("#server").value.trim(), password: $("#password").value });
   $("#msg").textContent = "saved"; $("#msg").style.color = "#0d9488";
 };
 $("#test").onclick = async () => {
-  await chrome.storage.local.set({ server: $("#server").value.trim() || DEF.server, password: $("#password").value });
+  await chrome.storage.local.set({ server: $("#server").value.trim(), password: $("#password").value });
   $("#msg").textContent = "testing..."; $("#msg").style.color = "#64748b";
   const r = await chrome.runtime.sendMessage({ type: "test" });
   $("#msg").textContent = r.ok ? "connected" : r.error; $("#msg").style.color = r.ok ? "#0d9488" : "#E60023";
